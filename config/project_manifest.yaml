@@ -1,0 +1,54 @@
+# Live completion manifest. Update after every phase. Values reflect verified state only.
+project: deep-learning-laboratory
+repo: deepvisionkararhaider-crypto/deep-learning
+branch: main
+deployment:
+  platform: streamlit_community_cloud
+  entrypoint: app.py
+  status: not_deployed_by_agent   # requires owner login on share.streamlit.io
+  public_url: null
+huggingface:
+  status: not_published           # no HF_TOKEN available in the sandbox
+  visibility_policy: private_initially
+totals:
+  models_registered: 20
+  models_implemented: 1
+  models_trained: 1
+  checkpoints_verified: 1
+  models_inference_available: 1
+  notebooks_total: 0
+  failing_tests: 0
+models:
+  01_mlp:
+    implementation: pass
+    dataset: UCI Adult (verified files, sha256 recorded in datasets/README when added)
+    notebook: not_started
+    training: complete_cpu
+    checkpoint: available
+    hugging_face: not_published
+    sha256: verified
+    cpu_inference: pass
+    streamlit: integrated
+    test_metrics: {accuracy: 0.836, f1: 0.695, roc_auc: 0.908, n: 15060}
+    known_limitations: "19 of 15,060 test rows overlap training rows (UCI duplicates)"
+  02_cnn:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  03_rnn:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  04_lstm:       {implementation: not_started, training: not_started, checkpoint: unavailable}
+  05_gru:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  06_autoencoder: {implementation: not_started, training: not_started, checkpoint: unavailable}
+  07_vae:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  08_gan:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  09_transformer: {implementation: not_started, training: not_started, checkpoint: unavailable}
+  10_bert:       {implementation: not_started, training: not_started, checkpoint: unavailable}
+  11_gpt:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  12_resnet:     {implementation: not_started, training: not_started, checkpoint: unavailable}
+  13_densenet:   {implementation: not_started, training: not_started, checkpoint: unavailable}
+  14_vit:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  15_unet:       {implementation: not_started, training: not_started, checkpoint: unavailable}
+  16_yolo:       {implementation: not_started, training: not_started, checkpoint: unavailable}
+  17_siamese:    {implementation: not_started, training: not_started, checkpoint: unavailable}
+  18_seq2seq:    {implementation: not_started, training: not_started, checkpoint: unavailable}
+  19_diffusion:  {implementation: not_started, training: not_started, checkpoint: unavailable}
+  20_gnn:        {implementation: not_started, training: not_started, checkpoint: unavailable}
+  medical_ai: {status: not_started, blocker: "GPU and licensed annotated datasets"}
+  smart_agriculture: {status: not_started, blocker: "dataset must be verified to have 25 classes"}

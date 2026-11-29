@@ -83,7 +83,8 @@ def load_splits(raw_dir: str | Path, val_fraction: float = 0.1, seed: int = 42):
     rng = np.random.default_rng(seed)
     val_idx = []
     for label in LABELS:
-        idx = full_train.index[full_train["income"] == label].to_numpy()
+        # .copy(): pandas 3 can return a read-only view, and shuffle needs a writable array.
+        idx = full_train.index[full_train["income"] == label].to_numpy().copy()
         rng.shuffle(idx)
         val_idx.extend(idx[: int(round(len(idx) * val_fraction))].tolist())
     val = full_train.loc[sorted(val_idx)].reset_index(drop=True)
