@@ -5,7 +5,8 @@ branch: main
 deployment:
   platform: streamlit_community_cloud
   entrypoint: app.py
-  status: not_deployed_by_agent   # requires owner login on share.streamlit.io
+  status: not_deployed_to_streamlit_cloud   # requires owner login on share.streamlit.io
+  sandbox_preview_url: https://8502-izlkz3ldul1e0nvktfg39-0e616f0a.sandbox.novita.ai  # temporary, not public deployment
   public_url: null
 huggingface:
   status: not_published           # no HF_TOKEN available in the sandbox
@@ -21,7 +22,7 @@ totals:
 models:
   01_mlp:
     implementation: pass
-    dataset: UCI Adult (verified files, sha256 recorded in datasets/README when added)
+    dataset: UCI Adult (adult.data/adult.test; download via official UCI URL, not yet hashed in a datasets README)
     notebook: not_started
     training: complete_cpu
     checkpoint: available
